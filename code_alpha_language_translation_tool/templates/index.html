@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 AI Language Translator</h1>
+            <p>Translate text instantly in 12 different languages</p>
+        </div>
+
+        <div class="translator-box">
+            <!-- Language Selection Row -->
+            <div class="language-row">
+                <div class="language-group">
+                    <label for="source-lang">From:</label>
+                    <select id="source-lang" class="language-select">
+                        {% for language in languages %}
+                            <option value="{{ language }}" {% if language == 'English' %}selected{% endif %}>{{ language }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button id="swap-btn" class="swap-btn" title="Swap languages">⇄</button>
+
+                <div class="language-group">
+                    <label for="target-lang">To:</label>
+                    <select id="target-lang" class="language-select">
+                        {% for language in languages %}
+                            <option value="{{ language }}" {% if language == 'Tamil' %}selected{% endif %}>{{ language }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Input and Output Row -->
+            <div class="content-row">
+                <!-- Input Section -->
+                <div class="text-section">
+                    <h3>Input Text</h3>
+                    <textarea id="input-text" class="text-area" placeholder="Enter text to translate..."></textarea>
+                    <div class="button-group">
+                        <button id="clear-input" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Translate Button -->
+                <div class="translate-button-container">
+                    <button id="translate-btn" class="btn btn-primary btn-large">
+                        <span>Translate</span>
+                    </button>
+                </div>
+
+                <!-- Output Section -->
+                <div class="text-section">
+                    <h3>Translated Text</h3>
+                    <textarea id="output-text" class="text-area" placeholder="Translation will appear here..." readonly></textarea>
+                    <div class="button-group">
+                        <button id="copy-btn" class="btn btn-secondary">📋 Copy</button>
+                        <button id="speak-btn" class="btn btn-secondary">🔊 Speak</button>
+                        <button id="clear-output" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
